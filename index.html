@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دوغ آبعلی | طعم اصالت و تازگی</title>
+    
+    <!-- فونت وزیرمتن از گوگل فونت -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #1b3a1a;
+            --accent-blue: #0077be;
+            --bottle-label-blue: #1e90ff;
+            --bottle-cap-blue: #0056b3;
+            --bottle-yellow: #ffcc00;
+            --bg-gradient: linear-gradient(180deg, #142e14 0%, #050a05 100%);
+            --text-white: #ffffff;
+            --nav-bg: rgba(0, 0, 0, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --transition-speed: 0.6s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-white);
+            line-height: 1.8;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- انیمیشن‌های پایه --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all var(--transition-speed) cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- منوی ناوبری --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--bottle-yellow);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--bottle-yellow);
+        }
+
+        /* --- بخش Hero --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: var(--bottle-yellow);
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        /* طراحی بطری CSS */
+        .bottle-wrapper {
+            position: relative;
+            width: 160px;
+            height: 350px;
+            margin-top: 20px;
+        }
+
+        .bottle-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 85%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 30px 30px 20px 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 85%;
+            background: rgba(255, 255, 255, 0.85);
+            animation: wave 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes wave {
+            from { height: 82%; }
+            to { height: 88%; }
+        }
+
+        .bottle-neck {
+            position: absolute;
+            top: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-bottom: none;
+        }
+
+        .bottle-cap {
+            position: absolute;
+            top: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 35px;
+            background: var(--bottle-cap-blue);
+            border-radius: 8px 8px 3px 3px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .bottle-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 70px;
+            background: var(--bottle-label-blue);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .label-text {
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .label-circle {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--bottle-yellow);
+            border-radius: 50%;
+        }
+
+        /* --- بخش محصولات --- */
+        section {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--bottle-yellow);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            opacity: 0.7;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            padding: 50px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--bottle-yellow);
+        }
+
+        .product-card h3 {
+            font-size: 1.8rem;
+            color: var(--bottle-yellow);
+            margin-bottom: 20px;
+        }
+
+        .product-card p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* --- بخش درباره ما --- */
+        #about {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .about-content {
+            max-width: 850px;
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--bottle-yellow);
+            margin-bottom: 30px;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            text-align: justify;
+            line-height: 2.2;
+        }
+
+        /* --- بخش تماس با ما --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+            margin-top: 40px;
+            text-align: right;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--bottle-yellow);
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            background: var(--bottle-yellow);
+            color: var(--primary-green);
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #fff;
+            transform: scale(1.02);
+        }
+
+        /* --- فوتر --- */
+        footer {
+            padding: 50px 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--bottle-yellow);
+            color: var(--primary-green);
+        }
+
+        /* --- ریسپانسیو موبایل --- */
+        @media (max-width: 850px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .about-content { padding: 30px; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ناوبری -->
+    <nav>
+        <div class="nav-container">
+            <a href="#hero" class="logo">آبعلی</a>
+            <ul class="nav-links">
+                <li><a href="#hero">خانه</a></li>
+                <li><a href="#products">محصولات</a></li>
+                <li><a href="#about">داستان ما</a></li>
+                <li><a href="#contact">تماس با ما</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content reveal">
+            <h1>دوغ آبعلی</h1>
+            <p>تجلی طعم اصیل و سنتی در هر قطره. تازگی و سلامت، همراه همیشگی شما.</p>
+        </div>
+        
+        <div class="bottle-wrapper reveal">
+            <div class="bottle-cap"></div>
+            <div class="bottle-neck"></div>
+            <div class="bottle-body">
+                <div class="liquid"></div>
+                <div class="bottle-label">
+                    <div class="label-circle"></div>
+                    <span class="label-text">دوغ آبعلی</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <h2 class="section-title reveal">محصولات برتر</h2>
+        <p class="section-subtitle reveal">انتخاب‌های ما برای شما، با بهترین کیفیت تولید شده</p>
+        
+        <div class="products-grid">
+            <div class="product-card reveal">
+                <h3>دوغ کلاسیک</h3>
+                <p>ترکیبی از شیر تازه و نمک کوهی با طعمی که شما را به دوران کودکی می‌برد.</p>
+            </div>
+            <div class="product-card reveal">
+                <h3>دوغ نعنای تازه</h3>
+                <p>با عصاره برگ‌های نعنای معطر، انتخابی عالی برای آرامش و خنک‌شدن.</p>
+            </div>
+            <div class="product-card reveal">
+                <h3>دوغ گازدار ویژه</h3>
+                <p>حسی متفاوت از تازگی! مخصوص کسانی که به دنبال طعم‌های پرانرژی هستند.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-content reveal">
+            <h2>داستان ما</h2>
+            <p>
+                در آبعلی، ما معتقدیم که اصالت در جزئیات نهفته است. از انتخاب بهترین گله‌های لبنی تا استفاده از مواد طبیعی و روش‌های سنتی، تمام تلاش ما این است که همان طعم بی‌نظیری را که در خاطره‌ها مانده است، به سفره‌های مدرن امروز بیاوریم. ما فقط دوغ نمی‌سازیم؛ ما سنت را به زندگی شما بازمی‌گردانیم.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title reveal">ارتباط با ما</h2>
+        <p class="section-subtitle reveal">ما مشتاق شنیدن نظرات شما هستیم</p>
+
+        <div class="contact-wrapper">
+            <div class="contact-info reveal">
+                <h3>اطلاعات تماس</h3>
+                <div class="info-item">📍 تهران، خیابان اصالت، مجتمع لبنیات</div>
+                <div class="info-item">📞 ۰۲۱-۱۲۳۴۵۶۷۸</div>
+                <div class="info-item">📧 info@abali-dogh.ir</div>
+            </div>
+
+            <div class="contact-form reveal">
+                <form onsubmit="event.preventDefault(); alert('پیام شما با موفقیت ارسال شد!');">
+                    <input type="text" placeholder="نام و نام خانوادگی" required>
+                    <input type="email" placeholder="ایمیل" required>
+                    <textarea rows="5" placeholder="متن پیام شما..." required></textarea>
+                    <button type="submit">ارسال پیام</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-socials">
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">ig</a>
+            <a href="#" class="social-link">tw</a>
+        </div>
+        <p>تمامی حقوق برای برند دوغ آبعلی محفوظ است &copy; ۲۰۲۴</p>
+    </footer>
+
+    <!-- JavaScript برای مدیریت انیمیشن‌ها -->
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } else {
+                    // برای حالت رفت و برگشت (Scroll up/down)
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // اجرای اولیه برای بخش‌هایی که در دید هستند
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>
